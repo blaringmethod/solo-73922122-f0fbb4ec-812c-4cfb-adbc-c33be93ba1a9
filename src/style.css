@@ -316,6 +316,82 @@ button:disabled {
   font-weight: 600;
 }
 
+/* ---------------- 跟拍练习 ---------------- */
+
+.practice-config {
+  display: grid;
+  grid-template-columns: minmax(160px, 240px) 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.practice-bpm input {
+  max-width: 180px;
+}
+
+.practice-beats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px 12px;
+}
+
+.beat-row {
+  flex-direction: row;
+  align-items: center;
+}
+
+.beat-row input {
+  padding: 6px 8px;
+}
+
+.banner.info {
+  background: var(--accent-soft);
+  border: 1px solid #bcd3f7;
+  color: var(--accent);
+}
+
+.practice-live {
+  margin-top: 14px;
+}
+
+.live-box {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: #fafbfd;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.live-state {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.live-group {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.practice-report {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.practice-report h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.report-table tr.fail {
+  background: var(--err-soft);
+  color: var(--err);
+  font-weight: 600;
+}
+
 /* 打印：只保留校样内容，每组跨页尽量不被截断 */
 @media print {
   body {
@@ -335,8 +411,7 @@ button:disabled {
     border: none;
     box-shadow: none;
     padding: 0;
-  }
-  .spread {
+  }  .spread {
     break-inside: avoid;
     border-style: solid;
     margin-bottom: 14px;

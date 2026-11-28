@@ -14,11 +14,15 @@ export interface AppState {
   proof: Proof | null;
   /** 旧样对应的输入签名，用于判断参数是否已被改动 */
   proofSignature: string | null;
-  /** 最近一次试排的提示信息 */
+  /** 最近一次试拍的提示信息 */
   lastMessage: { kind: 'ok' | 'error' | 'info'; text: string } | null;
+  /** 跟拍练习：每分钟拍数（正整数，字符串形式便于输入框绑定） */
+  practiceBpmText: string;
+  /** 跟拍练习：各行的演奏拍数（字符串形式，长度随 n 调整） */
+  practiceLineBeatText: string[];
 }
 
-const STORAGE_KEY = 'zhipu-paiban-state-v1';
+const STORAGE_KEY = 'zhipu-paiban-state-v2';
 
 export function defaultState(): AppState {
   return {
@@ -31,16 +35,37 @@ export function defaultState(): AppState {
     proof: null,
     proofSignature: null,
     lastMessage: null,
+    practiceBpmText: '60',
+    practiceLineBeatText: ['4', '4', '4', '4', '4', '4'],
   };
 }
 
 export function loadState(): AppState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    // 兼容 v1 存档（无跟拍练习字段）
+    const keys = [STORAGE_KEY, 'zhipu-paiban-state-v1'];
+    let raw: string | null = null;
+    for (const key of keys) {
+      raw = localStorage.getItem(key);
+      if (raw) break;
+    }
     if (!raw) return defaultState();
-    const parsed = JSON.parse(raw) as AppState;
+    const parsed = JSON.parse(raw) as Partial<AppState>;
     const d = defaultState();
-    return { ...d, ...parsed };
+    const merged: AppState = { ...d, ...parsed };
+    if (merged.lineText.length < merged.n) {
+      merged.lineText.push(...Array.from({ length: merged.n - merged.lineText.length }, () => ''));
+    } else {
+      merged.lineText.length = merged.n;
+    }
+    if (merged.practiceLineBeatText.length < merged.n) {
+      merged.practiceLineBeatText.push(
+        ...Array.from({ length: merged.n - merged.practiceLineBeatText.length }, () => '4'),
+      );
+    } else {
+      merged.practiceLineBeatText.length = merged.n;
+    }
+    return merged;
   } catch {
     return defaultState();
   }

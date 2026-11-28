@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 8080",
-    "test": "node --test --experimental-strip-types ./test/solver.test.ts ./test/fuzz.test.ts",
+    "test": "node --test --experimental-strip-types ./test/solver.test.ts ./test/fuzz.test.ts ./test/practice.test.ts",
     "test:ui": "npm run build && node --test --experimental-strip-types ./test/ui.smoke.test.ts"
   },
   "devDependencies": {
