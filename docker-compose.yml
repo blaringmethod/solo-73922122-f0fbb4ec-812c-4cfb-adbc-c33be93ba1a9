@@ -1,0 +1,10 @@
+services:
+  zhipu-paiban:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: zhipu-paiban:latest
+    container_name: zhipu-paiban
+    ports:
+      - "8080:80"
+    restart: unless-stopped
